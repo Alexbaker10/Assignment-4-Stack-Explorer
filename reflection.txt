@@ -1,0 +1,17 @@
+Stack Mechanics
+
+When I ran the recursive factorial and Fibonacci functions I noticed several things. One being the Last-In First-Out behavior in the memory. As the factorial function was called with n = 5 the console displayed several messages which I believe represents the stack growing as new frames were pushed for n= 4, 3, 2, and 1. Once the base case happened the process started in reverse the messages that signaled returning showed the stack shrinking as each function completed its tasks.
+
+When I tested the infinite_recursion function the program crashed. I believe this occurred because the call stack has a fixed memory size between 1MB and 8MB. Without a base case the function kept pushing new frames until it uses up the allocated space causing a stack overflow.
+
+Recursion Costs
+
+While both factorial and Fibonacci are recursive they impact the stack differently. For an input of n = 5 the factorial function reaches a maximum depth of 5. On the Fibonacci function on the other hand it creates a recursive tree where one call spawns two calls. This results in a much higher number of stack frames being created and destroyed to solve the same type of problem.
+
+Python and other high-level languages limit recursion depth as a safety mechanism to make sure you don't do something damaging. Without the limit a function could consume all available stack memory and cause a hard crash of the entire code. Python’s approach allows the programmer to catch a RecursionError and handle it without causing a hard crash of the code.
+
+Function Pointers and Callbacks
+
+Function pointers enable callbacks by allowing a function to be passed as an argument, just like a variable. This causes a separation between the algorithm and the behavior. In my implementation of process_array I wrote the loop logic once but achieved three different results—doubling, squaring, or negating—simply by passing different function addresses.
+
+One real-world example I found was its use in GUI event handling. A system knows how to detect a mouse click, but it doesn't know what your specific save button should do. You provide that logic by creating a function that the system executes when the click happens. Systems programmers use this method a lot because it makes code highly adaptable. Even if it is slightly less readable for newer coders it allows the system to remain unchanged while users plug in their own custom behaviors.
